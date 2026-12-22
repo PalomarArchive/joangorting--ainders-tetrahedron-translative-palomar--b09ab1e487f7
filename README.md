@@ -1,10 +1,10 @@
-# 3D Translative Packing Density of the Regular Tetrahedron (`δ_T(T) ≤ 0.367565074`) — Lean 4 (`v4.36.0`) Palomar Package (`v1.0.0`)
+# 3D Translative Packing Density of the Regular Tetrahedron (`δ_T(T) ≤ 0.367565074`) — Lean 4 (`v4.36.0`) Palomar Package (`v1.0.1`)
 
 Self-contained **Lean `v4.36.0` / Mathlib `v4.36.0`** formalization by Anders Houlberg proving the upper bound
 $$\delta_T(T) \le \frac{367565074}{1000000000} = 0.367565074$$
 for the 3D translative packing density of the regular tetrahedron $T \subset \mathbb{R}^3$, strictly improving the master's-thesis bound of Alexander Pütz (University of Cologne, 2016, `0.368333384`, recorded in Maria Dostert's 2017 dissertation, Section 3.4.4, Table 3.3, printed p. 87 / PDF p. 97, Ref. 64) and the published bound of Dostert, Guzmán, de Oliveira Filho, and Vallentin (*Discrete Comput. Geom.* 58, 2017, `0.374568355`, `arXiv:1510.02331`), and closing `96.98%` of Dostert et al.'s gap to the conjectured optimal density `18/49 ≈ 0.367346939` (Talata 1999, Conjecture 4.2; Zong 2014, `arXiv:1208.0420`).
 
-Repository: `https://github.com/joangorting/ainders-tetrahedron-translative-palomar` (release tag `v1.0.0`).
+Repository: `https://github.com/joangorting/ainders-tetrahedron-translative-palomar` (release tag `v1.0.1`).
 
 ## Target Theorems (`Challenge.lean` / `Solution.lean` / `comparator.json`)
 
@@ -23,7 +23,7 @@ Repository: `https://github.com/joangorting/ainders-tetrahedron-translative-palo
 ## Proof Architecture
 - `Challenge.lean` / `Tet/Defs.lean`: Textbook definitions of `T` (regular tetrahedron), `Packing X` (arbitrary translative packings permitting boundary contact, with no periodicity, countability, or measurability assumption on `X`), `upperDensity X` (origin-centered Euclidean-ball upper density, which yields the same supremum `deltaT` over all packings as the moving-center convention of Dostert et al.), and `deltaT` (supremum over all packings).
 - `Tet/HermiteFourier.lean`, `Tet/CohnElkies.lean`, `Tet/Geometry.lean`, `Tet/PackingBound.lean`: 3D Gaussian–Hermite Fourier transform, 3D Poisson summation, 3D Cohn–Elkies linear programming bound for arbitrary (non-periodic) packings, `volume T ≤ 8/3`, and `T - T` exterior characterization for physical displacement $d \in \mathbb{R}^3$ (`max(|d_i|) ≥ 2` or `|d_0|+|d_1|+|d_2| ≥ 4`), mapped to scaled sorted chart coordinates $y = \operatorname{sort}((21/20)|d|)$.
-- `Tet/CholeskyNat.lean`, `Tet/CertW1..3.lean`, `Tet/GramCore.lean`, `Tet/GramW.lean`, `Tet/Kronecker.lean`, `Tet/CheckGram1..3.lean`, `Tet/PolyIdentities.lean`: Pure GMP-`Nat` Cholesky PSD verification of all 10 `W_int` irrep blocks (`S = 2^40`, 342 rows total) + 54 1D-Kronecker polynomial identities (27 Gram checks at `W = 2^115` and 27 Hermite-to-monomial checks at `W = 2^105`) proving $\widehat{f}(u) \ge 0$ everywhere on $\mathbb{R}^3$ and exact origin values $f(0), \widehat{f}(0)$.
+- `Tet/CholeskyNat.lean`, `Tet/CertW1..3.lean`, `Tet/GramCore.lean`, `Tet/GramW.lean`, `Tet/Kronecker.lean`, `Tet/CheckGram1..3.lean`, `Tet/PolyIdentities.lean`: Pure GMP-`Nat` PSD verification of all 10 `W_int` irrep blocks (`S = 2^40`, 342 rows total) via a scaled Cholesky approximation with an exact integer diagonal-dominance check on the symmetric residual ($E = 2^{80} W - 10^{14} R R^\top$) + 54 1D-Kronecker polynomial identities (27 Gram checks at `W = 2^115` and 27 Hermite-to-monomial checks at `W = 2^105`) proving $\widehat{f}(u) \ge 0$ everywhere on $\mathbb{R}^3$ and exact origin values $f(0), \widehat{f}(0)$.
 - `Tet/BernsteinNat.lean`, `Tet/BernsteinTree.lean`, `Tet/BernBridge.lean`, `Tet/CertExt1*.lean`: Checkpointed degree-15 pure GMP-`Nat` Bernstein subdivision tree (143 splits: 52 radial + 91 zero-transpose angular, 144 strictly negative leaves) proving $P(y) < 0$ (hence $f(x) < 0$) on Chart 1 ($y_0 \ge 21/10$).
 - `Tet/Chart2Core.lean`, `Tet/CertExt2*.lean`: Zero-split 5-pass 1D-binomial exact 3D-simplex negativity proof verifying all 5,456 degree-30 simplex coefficients of $20^{30} P(y(\lambda))$ are strictly negative (hence $P(y) < 0$ and $f(x) < 0$) on Chart 2 ($y_0 < 21/10$, $y_0 + y_1 + y_2 \ge 21/5$).
 - `Tet/Main.lean` / `Solution.lean`: Final assembly proving `Tet.upper_bound` and `Tet.tet_beats_prior_records`.
